@@ -3,9 +3,9 @@ import { PenLineIcon, XIcon } from "./icons";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/explore", label: "Explore" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About" },
+  { href: "/how-it-works", label: "How it works" },
 ] as const;
 
 type SiteNavProps = {

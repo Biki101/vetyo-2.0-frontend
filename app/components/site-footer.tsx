@@ -2,11 +2,10 @@ import Link from "next/link";
 
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/explore", label: "Explore" },
   { href: "/categories", label: "Categories" },
   { href: "/about", label: "About" },
+  { href: "/how-it-works", label: "How it works" },
   { href: "/write", label: "Write a Post" },
-  { href: "/moderation", label: "Moderation" },
 ] as const;
 
 export function SiteFooter() {

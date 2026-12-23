@@ -6,7 +6,7 @@ import { SiteFooter } from "@/app/components/site-footer";
 import { Discussion } from "@/app/components/discussion";
 import { ShareLinkButton } from "@/app/components/share-link-button";
 import { ArrowLeftIcon, MessageSquareIcon } from "@/app/components/icons";
-import { POSTS, getPostBySlug } from "@/app/lib/dummy-data";
+import { POSTS, getCategoryByName, getPostBySlug } from "@/app/lib/dummy-data";
 
 export function generateStaticParams() {
   return POSTS.map((post) => ({ slug: post.slug }));
@@ -37,6 +37,8 @@ export default async function PostDetailsPage({
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const categorySlug = getCategoryByName(post.category)?.slug;
+
   return (
     <>
       <SiteNav />
@@ -59,7 +61,11 @@ export default async function PostDetailsPage({
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div className="flex flex-wrap items-center gap-2 text-light-on-surface-variant">
                 <Link
-                  href="/categories"
+                  href={
+                    categorySlug
+                      ? `/categories/${categorySlug}`
+                      : "/categories"
+                  }
                   className="inline-flex items-center px-2 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md font-medium hover:opacity-90"
                 >
                   {post.category}

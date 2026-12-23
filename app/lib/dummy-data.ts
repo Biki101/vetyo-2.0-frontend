@@ -35,14 +35,50 @@ export type TrendingDiscussion = {
   category: string;
 };
 
-export const CATEGORIES = [
-  "All",
-  "Technology",
-  "Everyday Philosophy",
-  "Design & Craft",
-  "Work & Culture",
-  "Books & Writing",
-] as const;
+export type Category = {
+  name: string;
+  /** URL-friendly identifier used under /categories/[category]. */
+  slug: string;
+  description: string;
+};
+
+export const CATEGORY_LIST: Category[] = [
+  {
+    name: "Technology",
+    slug: "technology",
+    description:
+      "Conversations about software craft, open web standards, digital privacy, and building calmer tools.",
+  },
+  {
+    name: "Everyday Philosophy",
+    slug: "everyday-philosophy",
+    description:
+      "Reflections on attention, silence, habits, and the small decisions that shape an ordinary day.",
+  },
+  {
+    name: "Design & Craft",
+    slug: "design-craft",
+    description:
+      "Notes on typography, interfaces, and the quiet details that make digital spaces pleasant to use.",
+  },
+  {
+    name: "Work & Culture",
+    slug: "work-culture",
+    description:
+      "How teams meet, write, and collaborate — and what changes when meetings shrink and memos grow.",
+  },
+  {
+    name: "Books & Writing",
+    slug: "books-writing",
+    description:
+      "Reading lives, writing habits, and the plain-text systems that help both survive.",
+  },
+];
+
+export const CATEGORIES = ["All", ...CATEGORY_LIST.map((category) => category.name)];
+
+/** Number of feed posts shown per page on the homepage. */
+export const FEED_PAGE_SIZE = 5;
 
 /** Total number of public posts the dummy dataset claims to represent. */
 export const TOTAL_PUBLIC_POSTS = 148;
@@ -305,6 +341,43 @@ export const POSTS: Post[] = [
       },
     ],
   },
+  {
+    id: "6",
+    slug: "moving-my-personal-notes-back-to-plain-markdown-files",
+    category: "Technology",
+    author: "Anonymous",
+    publishedAt: "Dec 20, 2026",
+    publishedAtLong: "December 20, 2026",
+    title:
+      "Moving my personal notes back to plain Markdown files after six years in cloud apps",
+    excerpt:
+      "Sync conflicts, subscription tiers, and sluggish search pushed me back to a folder of text files. It opens in 10 milliseconds and will still be readable in thirty years.",
+    body: [
+      "Six years ago my notes lived in a cloud app that promised they would be there forever. Last month it announced a storage tier change, and the export button produced a zip I couldn't open. The turning point was realizing I had not owned my notes for years — I had been renting them.",
+      "Now everything is Markdown files in a folder, synced by a tool I chose and a backup script I wrote. Search is a plain grep that finishes before I finish reading the results. Nothing phones home, nothing upsells, and the file format will outlive every app I have ever used.",
+      "I miss almost nothing. What I gained is smaller and more valuable: my thinking, in a format that cannot expire.",
+    ],
+    commentsList: [
+      {
+        id: "6-c1",
+        author: "Guest · Dev",
+        minutesAgo: 90,
+        body: "The \"renting, not owning\" framing is exactly why I moved too. grep really is faster than most search UIs.",
+      },
+      {
+        id: "6-c2",
+        author: "Anonymous",
+        minutesAgo: 360,
+        body: "Which sync tool do you use? Curious how you handle conflicts across laptops without a service mediating.",
+      },
+      {
+        id: "6-c3",
+        author: "Guest · Ana",
+        minutesAgo: 2880,
+        body: "Markdown files also age well in comments and docs. Everything I wrote in proprietary formats needed a migration eventually.",
+      },
+    ],
+  },
 ];
 
 export const TRENDING_DISCUSSIONS: TrendingDiscussion[] = [
@@ -333,4 +406,12 @@ export const HOW_VETYO_WORKS = [
 
 export function getPostBySlug(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
+}
+
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return CATEGORY_LIST.find((category) => category.slug === slug);
+}
+
+export function getCategoryByName(name: string): Category | undefined {
+  return CATEGORY_LIST.find((category) => category.name === name);
 }
