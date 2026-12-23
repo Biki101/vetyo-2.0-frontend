@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, TrendingUpIcon } from "./icons";
-import { HOW_VETYO_WORKS, TRENDING_DISCUSSIONS } from "@/app/lib/dummy-data";
+import {
+  HOW_VETYO_WORKS,
+  TRENDING_DISCUSSIONS,
+  getPostBySlug,
+} from "@/app/lib/dummy-data";
 
 export function SiteSidebar() {
   return (
@@ -14,18 +18,22 @@ export function SiteSidebar() {
           </h2>
         </div>
         <ul className="divide-y divide-light-surface-container">
-          {TRENDING_DISCUSSIONS.map((item) => (
-            <li key={item.id} className="py-2 first:pt-0 last:pb-0">
-              <Link href={`/posts/${item.slug}`} className="block group">
-                <p className="font-body text-body-md text-light-on-surface group-hover:text-light-primary transition-colors duration-150 ease-out mb-1">
-                  {item.title}
-                </p>
-                <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                  {item.comments} comments · {item.category}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {TRENDING_DISCUSSIONS.map((item) => {
+            const post = getPostBySlug(item.slug);
+            return (
+              <li key={item.slug} className="py-2 first:pt-0 last:pb-0">
+                <Link href={`/posts/${item.slug}`} className="block group">
+                  <p className="font-body text-body-md text-light-on-surface group-hover:text-light-primary transition-colors duration-150 ease-out mb-1">
+                    {item.title}
+                  </p>
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    {post ? post.commentsList.length : 0} comments ·{" "}
+                    {item.category}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

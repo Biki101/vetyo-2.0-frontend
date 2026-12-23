@@ -51,7 +51,7 @@ function PostCard({ post }: { post: Post }) {
       <footer className="flex items-center justify-between pt-2 border-t border-light-surface-container">
         <span className="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-md font-medium tabular-nums">
           <MessageSquareIcon className="w-4 h-4" />
-          <span>{post.comments} comments</span>
+          <span>{post.commentsList.length} comments</span>
         </span>
         <Link
           href={`/posts/${post.slug}`}
